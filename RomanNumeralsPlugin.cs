@@ -43,7 +43,7 @@ public partial class RomanNumeralsPlugin : Bep.BaseUnityPlugin
         }
 
         var flags = Reflection.BindingFlags.Public | Reflection.BindingFlags.Instance;
-        var m = typeof(TMPro.TextMeshPro).GetMethod("set_text", flags);
+        var m = typeof(TMProOld.TextMeshPro).GetMethod("set_text", flags);
         textHook = new(m, ReplaceText);
         m = typeof(UEUI.Text).GetMethod("set_text", flags);
         otherTextHook = new(m, ReplaceTextUEUI);
@@ -76,7 +76,7 @@ public partial class RomanNumeralsPlugin : Bep.BaseUnityPlugin
         origTMSetText = null;
     }
 
-    private void ReplaceText(System.Action<TMPro.TextMeshPro, string?> orig, TMPro.TextMeshPro self, string? origText)
+    private void ReplaceText(System.Action<TMProOld.TextMeshPro, string?> orig, TMProOld.TextMeshPro self, string? origText)
     {
         orig(self, Romanify(origText));
     }
