@@ -1,5 +1,6 @@
 using Bep = BepInEx;
 using MMHook = MonoMod.RuntimeDetour;
+using HL = HarmonyLib;
 using RE = System.Text.RegularExpressions;
 using Reflection = System.Reflection;
 using UE = UnityEngine;
@@ -50,6 +51,23 @@ public partial class RomanNumeralsPlugin : Bep.BaseUnityPlugin
         m = typeof(UE.TextMesh).GetMethod("set_text", flags);
         textDetour = new(m, typeof(RomanNumeralsPlugin).GetMethod(nameof(RomanNumeralsPlugin.ReplaceTextUE), Reflection.BindingFlags.NonPublic | Reflection.BindingFlags.Static));
         origTMSetText = textDetour.GenerateTrampoline<System.Action<UE.TextMesh, string?>>();
+        new HL.Harmony(Id).PatchAll();
+    }
+
+    [HL.HarmonyPatch(typeof(UE.UI.SaveSlotButton), nameof(UE.UI.SaveSlotButton.Awake))]
+    private static class SaveButtonPatch
+    {
+        private static void Postfix(UE.UI.SaveSlotButton __instance)
+        {
+            
+            var text = __instance.slotNumberText.GetComponent<UE.UI.Text>();
+            // Without this, slot numbers past II. are laid out in strange, non-horizontal
+            // ways.
+            text.resizeTextForBestFit = true;
+            // The slot number text is normally pre-baked into the objects, so our hooks don't
+            // catch it automatically; do a trivial assignment just to trigger them.
+            text.text = text.text;
+        }
     }
 
     private MMHook.Hook? textHook, otherTextHook;
