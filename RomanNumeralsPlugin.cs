@@ -137,7 +137,7 @@ public partial class RomanNumeralsPlugin : Bep.BaseUnityPlugin
         {
             return RomanifySmallNumber(x);
         }
-        return Overline(RomanifySmallNumber(x / 1000)) + RomanifySmallNumber(x % 1000);
+        return $"({RomanifySmallNumber(x / 1000)}){RomanifySmallNumber(x % 1000)}";
     }
 
     private static string RomanifySmallNumber(int x)
@@ -158,16 +158,4 @@ public partial class RomanNumeralsPlugin : Bep.BaseUnityPlugin
         {"", "X", "XX", "XXX", "XL", "L", "LX", "LXX", "LXXX", "XC"};
     private static readonly string[] ones = new string[]
         {"", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"};
-
-    private static string Overline(string s)
-    {
-        var chars = s.ToCharArray();
-        var newChars = new char[chars.Length * 2];
-        for (var i = 0; i < chars.Length; i++)
-        {
-            newChars[2 * i] = chars[i];
-            newChars[2 * i + 1] = '\u0305';
-        }
-        return new(newChars);
-    }
 }

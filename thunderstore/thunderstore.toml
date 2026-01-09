@@ -3,7 +3,7 @@ schemaVersion = "0.0.1"
 
 [package]
 # The name of the team you are publishing as
-namespace = "dpinela"
+namespace = "pimpaspimpinela"
 # max 250 characters
 description = "Displays all numbers as Roman numerals"
 
@@ -15,6 +15,7 @@ containsNsfwContent = false
 # dependencies are specified in the format AuthorName-PackageName = "version". You should always have at least BepInExPack_Silksong.
 [package.dependencies]
 BepInEx-BepInExPack_Silksong = "5.4.2304"
+silksong_modding-ModMenu = "0.2.0"
 
 
 # in most cases you should not change this build block, or the first build.copy block; the dist and tmp directories are used
